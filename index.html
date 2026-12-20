@@ -6,30 +6,28 @@
   <meta name="description" content="Alice Code Solutions — sites, landing pages e sistemas web para transformar ideias em soluções digitais reais." />
   <title>Alice Code Solutions | ACS</title>
 
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <header class="header">
     <div class="container nav">
-      <a class="brand" href="#inicio" aria-label="Alice Code Solutions">
-        <img src="assets/logo-acs.png" alt="Símbolo da ACS" />
-        <div class="brand-copy">
-          <strong>ACS</strong>
-          <span>ALICE CODE SOLUTIONS</span>
-        </div>
+      <a class="brand" href="#inicio">
+        <img src="assets/logo-alice-code-solutions.png" width="784" height="456" alt="Alice Code Solutions">
       </a>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span aria-hidden="true"></span>
+      </button>
 
-      <nav id="menu" class="menu">
+      <nav id="menu" class="menu" aria-label="Navegação principal">
         <a href="#inicio" class="active">Início</a>
         <a href="#servicos">Serviços</a>
         <a href="#sobre">Sobre</a>
@@ -43,15 +41,22 @@
 
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-media" aria-hidden="true">
-        <img src="assets/alice-oficial-acs.png" alt="" />
+      <div class="hero-media">
+        <picture>
+          <source type="image/webp" srcset="assets/alice-oficial-acs.webp">
+          <img src="assets/alice-oficial-acs.png?v=2" width="1374" height="1145"
+               alt="Alice com o notebook no escritório da Alice Code Solutions" fetchpriority="high">
+        </picture>
+        <div class="alice-signature" aria-hidden="true">
+          <span>Prazer,</span>
+          <strong>Alice.</strong>
+        </div>
       </div>
-      <div class="hero-overlay"></div>
 
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <p class="eyebrow">TECNOLOGIA PARA PESSOAS REAIS</p>
-          <h1>Transformamos ideias em <span>soluções digitais reais.</span></h1>
+          <h1>Transformamos<br> ideias em soluções<br> <span>digitais reais.</span></h1>
           <p class="hero-text">Sites, landing pages e sistemas web pensados para ajudar pequenos e médios negócios a crescer.</p>
 
           <div class="actions">
@@ -60,15 +65,10 @@
           </div>
 
           <div class="trust-row">
-            <span>⚡ Atendimento rápido e humano</span>
-            <span>◇ Soluções sob medida</span>
-            <span>▥ Foco em resultados</span>
+            <span>Atendimento rápido e humano</span>
+            <span>Soluções sob medida</span>
+            <span>Foco em resultados</span>
           </div>
-        </div>
-
-        <div class="alice-signature" aria-hidden="true">
-          <span>Prazer,</span>
-          <strong>Alice.</strong>
         </div>
       </div>
     </section>
@@ -88,21 +88,27 @@
 
         <div class="cards">
           <article class="card reveal">
-            <div class="icon">▣</div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1M9 6.5h.1"/>
+            </svg>
             <h3>Sites Institucionais</h3>
             <p>Sua marca no mundo digital com um site profissional, moderno e responsivo.</p>
             <a href="#contato" aria-label="Quero um site institucional">→</a>
           </article>
 
           <article class="card reveal">
-            <div class="icon">🚀</div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 19H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 8h18"/><path d="m12 12 9 4-4 1-1 4Z"/>
+            </svg>
             <h3>Landing Pages</h3>
             <p>Páginas focadas em conversão para atrair mais clientes e gerar resultados reais.</p>
             <a href="#contato" aria-label="Quero uma landing page">→</a>
           </article>
 
           <article class="card reveal">
-            <div class="icon">▤</div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+            </svg>
             <h3>Sistemas Web</h3>
             <p>Soluções personalizadas para automatizar processos e facilitar sua rotina.</p>
             <a href="#contato" aria-label="Quero um sistema web">→</a>
@@ -122,10 +128,10 @@
         </div>
 
         <div class="values reveal">
-          <div><b>◎ Foco no cliente</b><span>Cada projeto é único.</span></div>
-          <div><b>● Atendimento próximo</b><span>Você fala direto com a gente.</span></div>
-          <div><b>◆ Qualidade e simplicidade</b><span>Tecnologia sem complicação.</span></div>
-          <div><b>▥ Resultados reais</b><span>Seu crescimento é o nosso sucesso.</span></div>
+          <div><b>Foco no cliente</b><span>Cada projeto é único.</span></div>
+          <div><b>Atendimento próximo</b><span>Você fala direto com a gente.</span></div>
+          <div><b>Qualidade e simplicidade</b><span>Tecnologia sem complicação.</span></div>
+          <div><b>Resultados reais</b><span>Seu crescimento é o nosso sucesso.</span></div>
         </div>
 
         <blockquote class="quote reveal">“O futuro também se constrói com boas ideias.”<cite>— Alice</cite></blockquote>
@@ -141,9 +147,9 @@
           <a class="btn btn-outline" href="#contato">Ver mais projetos →</a>
         </div>
 
-        <article class="project-card reveal project-card-portfolio">
-          <div class="project-media project-media-slideshow">
-            <img src="assets/mercadinho-admin-login.png" alt="Login do painel administrativo do Mercadinho da 44" class="active">
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="assets/mercadinho-admin-login.png" alt="Login do painel administrativo do Mercadinho da 44" width="1365" height="639" loading="lazy">
           </div>
 
           <div class="project-info">
@@ -163,17 +169,15 @@
           </div>
         </article>
 
-        <div class="project-preview-modal" id="mercadinhoPreview" aria-hidden="true">
-          <div class="project-preview-backdrop" data-close-mercadinho></div>
-
-          <div class="project-preview-card" role="dialog" aria-modal="true" aria-labelledby="mercadinhoPreviewTitle">
+        <dialog id="mercadinhoPreview" aria-labelledby="mercadinhoPreviewTitle">
+          <div class="project-preview-card">
             <button class="project-preview-close" type="button" data-close-mercadinho aria-label="Fechar">×</button>
 
             <div class="project-preview-image-wrap">
-              <img id="mercadinhoPreviewImage" src="assets/mercadinho-home.png" alt="Tela inicial do Mercadinho da 44">
+              <img id="mercadinhoPreviewImage" loading="lazy" src="assets/mercadinho-home.png" alt="Tela inicial do Mercadinho da 44">
             </div>
 
-            <div class="project-preview-content">
+            <div class="project-preview-content" aria-live="polite">
               <span class="project-preview-step" id="mercadinhoPreviewStep">01 / 03</span>
               <h3 id="mercadinhoPreviewTitle">Catálogo e experiência de compra</h3>
               <p id="mercadinhoPreviewText">Tela pública responsiva com funcionamento, busca, categorias e catálogo de produtos.</p>
@@ -184,34 +188,51 @@
               </div>
             </div>
           </div>
-        </div>        </div>
+        </dialog>
       </div>
     </section>
 
     <section class="cta" id="contato">
-      <div class="cta-media" aria-hidden="true">
-  <img src="assets/cta-alice-acs.png" alt="" />
-</div>
-      <div class="cta-overlay"></div>
-      <div class="container cta-content reveal">
+      <picture class="cta-media">
+        <source type="image/webp" srcset="assets/cta-alice-acs-3d.webp">
+        <img src="assets/cta-alice-acs-3d.png" width="2170" height="725"
+             alt="Alice em 3D com o notebook da ACS" loading="lazy" decoding="async">
+      </picture>
+      <div class="container cta-content">
         <div>
+          <p class="cta-phrase">Tecnologia para pessoas que constroem o amanhã.</p>
           <h2>Vamos tirar o seu projeto do papel?</h2>
           <p>Fale com a ACS e descubra como a tecnologia pode impulsionar o seu negócio.</p>
-          <a class="btn btn-primary" href="https://www.instagram.com/alicecodesolutions/" target="_blank" rel="noopener noreferrer">Fale agora pelo Instagram →</a>
+          <div class="cta-actions">
+            <a class="btn btn-primary" id="instagramContact" href="https://www.instagram.com/alicecodesolutions/" target="_blank" rel="noopener noreferrer">
+              <span>Fale agora pelo</span> Instagram →
+            </a>
+            <a class="btn btn-outline" id="whatsappContact" href="https://wa.me/5551989039354?text=Oi%2C%20ACS!%20%F0%9F%91%8B%20Vim%20pelo%20site%20e%20quero%20tirar%20uma%20ideia%20do%20papel.%20Posso%20contar%20um%20pouco%20sobre%20o%20meu%20projeto%3F" target="_blank" rel="noopener noreferrer"
+               aria-label="Fale pelo WhatsApp da ACS no número (51) 98903-9354"
+               title="WhatsApp da ACS — (51) 98903-9354">
+              <span>Fale pelo</span> WhatsApp →
+            </a>
+          </div>
         </div>
-        <p class="cta-phrase">Tecnologia para pessoas que constroem o amanhã.</p>
       </div>
+      <dialog class="contact-dialog" id="instagramDialog" aria-labelledby="instagramHeading">
+        <div class="contact-draft">
+          <button type="button" class="contact-close" aria-label="Fechar" autofocus>×</button>
+          <a class="contact-profile" href="https://www.instagram.com/alicecodesolutions/" target="_blank" rel="noopener noreferrer">@alicecodesolutions</a>
+          <h3 id="instagramHeading"><label for="instagramMessage">Sua mensagem</label></h3>
+          <textarea id="instagramMessage" rows="5" aria-describedby="instagramHint"></textarea>
+          <p id="instagramHint" role="status">Você pode editar o texto. Depois, é só colar no Direct da ACS.</p>
+          <button type="button" class="btn btn-primary" id="copyInstagram">Copiar e abrir Instagram ↗</button>
+          <a class="contact-skip" href="https://ig.me/m/alicecodesolutions" target="_blank" rel="noopener noreferrer">Abrir sem copiar</a>
+        </div>
+      </dialog>
     </section>
   </main>
 
   <footer>
     <div class="container footer-grid">
       <a class="brand footer-logo" href="#inicio">
-        <img src="assets/logo-acs.png" alt="ACS" />
-        <div class="brand-copy">
-          <strong>ACS</strong>
-          <span>ALICE CODE SOLUTIONS</span>
-        </div>
+        <img src="assets/logo-alice-code-solutions.png" width="784" height="456" alt="Alice Code Solutions">
       </a>
 
       <nav class="footer-nav" aria-label="Navegação do rodapé">
@@ -231,6 +252,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

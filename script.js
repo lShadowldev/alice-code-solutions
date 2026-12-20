@@ -1,61 +1,68 @@
 const menuBtn = document.getElementById('menuBtn');
 const menu = document.getElementById('menu');
-const menuLinks = [...document.querySelectorAll('#menu a')];
-
-menuBtn?.addEventListener('click', () => {
-  const isOpen = menu.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(isOpen));
-  menuBtn.textContent = isOpen ? '✕' : '☰';
-});
-
-menuLinks.forEach(link => {
-  link.addEventListener('click', () => {
-    menu.classList.remove('open');
-    menuBtn?.setAttribute('aria-expanded', 'false');
-    if (menuBtn) menuBtn.textContent = '☰';
-  });
-});
-
+const menuLinks = [...menu.querySelectorAll('a')];
+const header = document.querySelector('.header');
 const sections = [...document.querySelectorAll('main section[id]')];
 
-const updateActiveLink = () => {
-  const scrollY = window.scrollY + 130;
-  let current = 'inicio';
+function setMenuOpen(open) {
+  menu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+}
 
-  sections.forEach(section => {
-    if (scrollY >= section.offsetTop) current = section.id;
-  });
+menuBtn.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (menu.classList.contains('open') && !menuBtn.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
 
-  menuLinks.forEach(link => {
-    const target = link.getAttribute('href')?.replace('#', '');
-    link.classList.toggle('active', target === current);
-  });
-};
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenuOpen(false);
+    menuBtn.focus();
+  }
+});
+
+header.addEventListener('focusout', event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+});
+matchMedia('(max-width: 960px)').addEventListener('change', () => setMenuOpen(false));
+
+function updateActiveLink() {
+  const threshold = header.offsetHeight + 32;
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  let current = sections[0];
+  for (const section of sections) {
+    if (atBottom || section.getBoundingClientRect().top <= threshold) current = section;
+  }
+
+  for (const link of menuLinks) {
+    const active = link.hash === '#' + current.id;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
 
 window.addEventListener('scroll', updateActiveLink, { passive: true });
+window.addEventListener('resize', updateActiveLink);
 updateActiveLink();
 
-const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }
+}, { threshold: 0.12 });
 
-const revealObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
+document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
 
-reveals.forEach(element => revealObserver.observe(element));
-
-// ===== MERCADINHO DA 44 — SLIDESHOW + PRÉVIA =====
-(() => {
+// Prévia do Mercadinho da 44
+function setupPreview() {
   const modal = document.getElementById('mercadinhoPreview');
-  if (!modal) return;
-
   const previewImage = document.getElementById('mercadinhoPreviewImage');
   const previewTitle = document.getElementById('mercadinhoPreviewTitle');
   const previewText = document.getElementById('mercadinhoPreviewText');
@@ -95,48 +102,84 @@ reveals.forEach(element => revealObserver.observe(element));
     previewStep.textContent = `${String(current + 1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
   }
 
-  function openModal() {
+  function step(direction) {
+    current = (current + direction + slides.length) % slides.length;
+    render();
+  }
+
+  document.querySelector('[data-open-mercadinho]').addEventListener('click', () => {
     current = 0;
     render();
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden','false');
-    document.body.classList.add('modal-open');
+    modal.showModal();
+  });
+
+  modal.querySelector('[data-close-mercadinho]').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close();
+  });
+
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
+  modal.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
+  });
+}
+
+setupPreview();
+
+// O WhatsApp aceita o texto no link. No Instagram, a pessoa cola a mensagem no Direct.
+function setupContact() {
+  const instagram = document.getElementById('instagramContact');
+  const dialog = document.getElementById('instagramDialog');
+  if (!dialog?.showModal) return;
+
+  const draft = document.getElementById('instagramMessage');
+  const copy = document.getElementById('copyInstagram');
+  const open = dialog.querySelector('.contact-skip');
+  const hint = document.getElementById('instagramHint');
+  const whatsapp = document.getElementById('whatsappContact');
+  draft.value = new URL(whatsapp.href).searchParams.get('text');
+
+  // O link ig.me é voltado ao app. No computador, use o perfil com a opção Mensagem.
+  if (!matchMedia('(pointer: coarse)').matches) {
+    open.href = instagram.href;
+    hint.textContent = 'Edite se quiser. No perfil da ACS, clique em “Mensagem” e cole o texto no Direct.';
   }
+  const initialHint = hint.textContent;
 
-  function closeModal() {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden','true');
-    document.body.classList.remove('modal-open');
-  }
-
-  document.querySelectorAll('[data-open-mercadinho]').forEach(btn => {
-    btn.addEventListener('click', openModal);
+  instagram.setAttribute('aria-haspopup', 'dialog');
+  instagram.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+  });
+  dialog.querySelector('.contact-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
   });
 
-  document.querySelectorAll('[data-close-mercadinho]').forEach(btn => {
-    btn.addEventListener('click', closeModal);
+  draft.addEventListener('input', () => {
+    copy.disabled = !draft.value.trim();
+    hint.textContent = initialHint;
+    open.textContent = 'Abrir sem copiar';
   });
 
-  prevBtn.addEventListener('click', () => {
-    current = (current - 1 + slides.length) % slides.length;
-    render();
-  });
-
-  nextBtn.addEventListener('click', () => {
-    current = (current + 1) % slides.length;
-    render();
-  });
-
-  document.addEventListener('keydown', event => {
-    if (!modal.classList.contains('open')) return;
-    if (event.key === 'Escape') closeModal();
-    if (event.key === 'ArrowLeft') {
-      current = (current - 1 + slides.length) % slides.length;
-      render();
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draft.value.trim());
+    } catch {
+      draft.focus();
+      draft.select();
+      hint.textContent = 'O navegador bloqueou a cópia. Copie o texto selecionado e abra o Instagram.';
+      open.textContent = 'Abrir Instagram ↗';
+      return;
     }
-    if (event.key === 'ArrowRight') {
-      current = (current + 1) % slides.length;
-      render();
-    }
+
+    hint.textContent = 'Mensagem copiada! Agora é só colar no Direct da ACS.';
+    open.textContent = 'Abrir Instagram ↗';
+    if (dialog.open) open.click();
   });
-})();
+}
+
+setupContact();
